@@ -468,8 +468,8 @@ function playSong() {
         const lowBins = data.slice(0, 24);
         const avg = lowBins.reduce((a, b) => a + b, 0) / lowBins.length;
         micFill.style.width = Math.min(100, (avg / 150) * 100) + '%';
-        if (avg > 95) hot++; else hot = Math.max(0, hot - 1);
-        if (hot > 6) { blowOut(); return; }
+        if (avg > 150) hot++; else hot = Math.max(0, hot - 1);
+        if (hot > 20) { blowOut(); return; }
         requestAnimationFrame(listen);
       })();
     } catch (e) {
